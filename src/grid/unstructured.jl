@@ -39,7 +39,7 @@ function RegionGrid(
     ipnt = zeros(Int,npnt)
 
     for ii in 1 : npnt
-        ipnt[ii] = in(pnts[ii],geo,sigdigits=sigdigits) ? ii : 0
+        ipnt[ii] = inbounds_geo(pnts[ii],geo,sigdigits) && in(pnts[ii],geo,sigdigits=sigdigits) ? ii : 0
     end
 
     ipnt = ipnt[.!iszero.(ipnt)]; ipnt = Int.(ipnt)

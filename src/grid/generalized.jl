@@ -40,7 +40,7 @@ function RegionGrid(
     iS = nlat; iN = 1
 
     for iilat = 1 : nlat, iilon = 1 : nlon
-        if in(pnts[iilon,iilat],geo)
+        if inbounds_geo(pnts[iilon,iilat],geo) && in(pnts[iilon,iilat],geo)
             iS = min(iS,iilat); iN = max(iN,iilat)
             iW = min(iW,iilon); iE = max(iE,iilon)
         end
@@ -67,7 +67,7 @@ function RegionGrid(
         lat[iilon,iilat] = pnts[iiWE,iiSN][2]
         iipnt = pnts[iiWE,iiSN]
         X[iilon,iilat], Y[iilon,iilat] = derotatepoint(iipnt,geo,rotation=rotation)
-        if in(iipnt,geo,sigdigits=sigdigits)
+        if inbounds_geo(iipnt,geo,sigdigits) && in(iipnt,geo,sigdigits=sigdigits)
             mask[iilon,iilat] = 1
             wgts[iilon,iilat] = cosd.(lat[iilon,iilat])
         end
