@@ -15,7 +15,7 @@ Arguments
 
 Keyword Arguments
 =================
-- `rotation` : Angle (in degrees) of rotation for the final "derotated" data about the GeoRegion centroid and projected into the X-Y cartesian coordinate system (in meters). A positive value relative to `geo.θ` will turn the final values about the centroid in the anti-clockwise direction. Default is 0.
+- `rotation` : Angle (in degrees) of rotation for the final "derotated" data about the GeoRegion centroid and projected into the X-Y cartesian coordinate system (in meters). A positive value will turn the final values about the centroid in the anti-clockwise direction. Default is 0.
 
 Returns
 =======
@@ -61,6 +61,6 @@ function RegionGrid(
         X[ii],Y[ii] = derotatepoint(iipnt,geo,rotation=rotation)
     end
 
-    return UnstructuredGrid{FT1,FT2}(lon,lat,ipnt,wgts,X,Y,rotation-geo.θ)
+    return UnstructuredGrid{FT1,FT2}(lon,lat,ipnt,wgts,X,Y,rotation)
 
 end
